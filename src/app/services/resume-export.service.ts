@@ -22,16 +22,6 @@ import { Project } from "../models/project.model";
 
 
 
-// Utility function for parsing dates
-function dateToYYYY(dateStr: string | undefined): string {
-  if (!dateStr) return "";
-  const date = new Date(dateStr);
-  if (isNaN(date.getTime())) {
-    return dateStr;
-  }
-  return date.getFullYear().toString();
-}
-
 // ---------------------------------------------------------------------------
 // Tiered layout system
 //
@@ -119,8 +109,8 @@ const TIERS: Tier[] = [
     sectionSpacingBefore: 90,
     lineSpacing: 216,
     maxAchievements: 3,
-    maxHighlights: 3,
-    maxProjects: 3,
+    maxHighlights: 2,
+    maxProjects: 4,
     showTechnologies: false,
   },
 ];
@@ -339,13 +329,12 @@ export class ResumeExportService {
             out.push(
             new Paragraph({
                 spacing: { after: 20 },
-                tabStops: [{ type: "right" as const, position: 9350 }],
+                tabStops: [{ type: "right" as const, position: 12240 - 2 * tier.marginDxa }],
                 children: [
                 new TextRun({ text: e.role, bold: true, size: tier.bodySize, color: this.COLORS.heading }),
                 new TextRun({ text: `  —  ${e.organization}`, size: tier.bodySize, color: this.COLORS.heading }),
                 new TextRun({
-                    children: [new Tab()],
-                    text: `${this.formatDateRange(e.startDate, e.endDate)}${e.location ? "  ·  " + e.location : ""}`,
+                    children: [new Tab(), `${this.formatDateRange(e.startDate, e.endDate)}${e.location ? "  ·  " + e.location : ""}`],
                     size: tier.bodySize - 1,
                     color: this.COLORS.muted,
                 }),
@@ -414,13 +403,12 @@ export class ResumeExportService {
             out.push(
             new Paragraph({
                 spacing: { after: ed.details ? 10 : tier.paraSpacingAfter },
-                tabStops: [{ type: "right" as const, position: 9350 }],
+                tabStops: [{ type: "right" as const, position: 12240 - 2 * tier.marginDxa }],
                 children: [
                 new TextRun({ text: ed.degree, bold: true, size: tier.bodySize, color: this.COLORS.heading }),
-                new TextRun({ text: `  —  ${ed.institution} · ${dateToYYYY(ed.startDate)}-${dateToYYYY(ed.endDate)} · ${ed.gpa} GPA`, size: tier.bodySize, color: this.COLORS.heading }),
+                new TextRun({ text: `  —  ${ed.institution} · ${ed.gpa} GPA`, size: tier.bodySize, color: this.COLORS.heading }),
                 new TextRun({
-                    children: [new Tab()],
-                    text: `${this.formatDateRange(ed.startDate, ed.endDate)}${ed.location ? "  ·  " + ed.location : ""}`,
+                    children: [new Tab(), `${this.formatDateRange(ed.startDate, ed.endDate)}${ed.location ? "  ·  " + ed.location : ""}`],
                     size: tier.bodySize - 1,
                     color: this.COLORS.muted,
                 }),
@@ -470,7 +458,7 @@ export class ResumeExportService {
             out.push(
             new Paragraph({
                 spacing: { after: tier.paraSpacingAfter - 20 },
-                tabStops: [{ type: "right" as const, position: 9350 }],
+                tabStops: [{ type: "right" as const, position: 12240 - 2 * tier.marginDxa }],
                 children: [
                 new TextRun({ text: r.title, bold: true, size: tier.bodySize, color: this.COLORS.heading }),
                 new TextRun({
@@ -479,8 +467,7 @@ export class ResumeExportService {
                     color: this.COLORS.heading,
                 }),
                 new TextRun({
-                    children: [new Tab()],
-                    text: `${r.date}${r.location ? "  ·  " + r.location : ""}`,
+                    children: [new Tab(), `${r.date}${r.location ? "  ·  " + r.location : ""}`],
                     size: tier.bodySize - 1,
                     color: this.COLORS.muted,
                 }),

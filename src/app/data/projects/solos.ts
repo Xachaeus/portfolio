@@ -3,7 +3,7 @@ import { Project } from '../../models/project.model';
 export const solos: Project = {
   slug: 'sol-os',
   name: 'SolOS: 32-bit x86 OS Built from Scratch',
-  tagline: '32-bit x86 bootloader, kernel, and operating system, all built entirely from scratch and with zero dependecies.',
+  tagline: '32-bit x86 bootloader, kernel, and operating system, all built entirely from scratch and with zero dependencies.',
   description:
     `SolOS is a kernel and operating system written for the x86 architecture that operates in 32-bit mode. It was built \
     as a passion project and to help me learn more about how modern computer systems actually operate. In order to get \
