@@ -10,6 +10,13 @@
   max-width: 720px;
 }
 
+/* Always one line: on narrow screens the text shrinks to the width left after the page
+   margins, panel padding, and side dashes (114px). The line is about 22em wide. */
+.hero .eyebrow {
+  white-space: nowrap;
+  font-size: min(0.78rem, calc((100vw - 114px) / 22));
+}
+
 .hero h1 {
   font-size: clamp(2.1rem, 5vw, 3.4rem);
   color: var(--text-primary);
