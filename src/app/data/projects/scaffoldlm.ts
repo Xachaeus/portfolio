@@ -4,7 +4,7 @@ export const scaffoldlm: Project = {
   slug: 'scaffoldlm',
   name: 'ScaffoldLM',
   tagline:
-    'A language for describing software, and a tool that has AI agents build it and keep it matching the description.',
+    'A structured language for vibe coding, powered by compiler technology. Automatically builds prompts, fetches contexts, and efficiently deploys agents in parallel.',
   description:
     'ScaffoldLM is a way to build software with AI by describing the project instead of chatting about it. You write ' +
     'down what you want: the features, the data, the technologies you care about, and the rules the result has to ' +
@@ -59,7 +59,7 @@ export const scaffoldlm: Project = {
     {
       title: 'Shareable building blocks',
       description:
-        'Rules, instructions and tools that are useful in more than one project can be packaged up and reused. ' +
+        'Rules, instructions, and tools that are useful in more than one project can be packaged up and reused. ' +
         'Packages from outside a project have to be approved before they are used in a build.',
     },
     {

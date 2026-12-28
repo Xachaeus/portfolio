@@ -37,6 +37,10 @@ page if `featured: true`, and gets its own detail page at
 Edit `src/app/data/resume.data.ts` directly — it's a single plain object
 with your experience, education, and skills.
 
+The DOCX and PDF downloads are built from the same data and layout
+(`src/app/services/resume-export.service.ts`). The PDF has its fonts embedded and
+always fits on one page, shrinking slightly if the content gets too long.
+
 ### Personalize branding
 
 - Your name / title: search for "Your Name" across

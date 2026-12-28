@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { resumeData } from '../../data/resume.data';
 import { ResumeData } from '../../models/resume.model';
@@ -18,6 +18,8 @@ export class ResumeComponent {
   resumeExportService = inject(ResumeExportService);
   projectService = inject(ProjectService);
 
+  pdfState = signal<'idle' | 'working' | 'failed'>('idle');
+
   formatRange(start: string, end?: string): string {
     const fmt = (d: string) => {
       const [year, month] = d.split('-');
@@ -33,5 +35,16 @@ export class ResumeComponent {
 
   async generateResume() {
     await this.resumeExportService.generateResumeDocx(this.resume, this.projectService.getAll(), "Zachariah-Sollenberger-Resume.docx");
+  }
+
+  async generateResumePdf() {
+    this.pdfState.set('working');
+    try {
+      await this.resumeExportService.generateResumePdf(this.resume, this.projectService.getAll(), "Zachariah-Sollenberger-Resume.pdf");
+      this.pdfState.set('idle');
+    } catch (error) {
+      console.error("Error generating PDF:", error);
+      this.pdfState.set('failed');
+    }
   }
 }
