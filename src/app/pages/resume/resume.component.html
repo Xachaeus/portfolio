@@ -1,5 +1,5 @@
 <div class="page-section container">
-  <div class="resume-header">
+  <div class="resume-header panel">
     <div>
       <p class="eyebrow">Resume</p>
       <h1>{{ resume.name }}</h1>
@@ -35,7 +35,7 @@
 
   <div class="resume-grid">
     <div class="resume-main">
-      <h2 class="block-title">Experience</h2>
+      <h2 class="block-title panel panel-heading">Experience</h2>
       <div class="timeline">
         @for (job of resume.experience; track job.role + job.organization) {
           <div class="timeline-item">
@@ -71,7 +71,7 @@
 
 
       @if (resume.publications && resume.publications.length) {
-        <h2 class="block-title">Publications</h2>
+        <h2 class="block-title panel panel-heading">Publications</h2>
         <div class="timeline">
           @for (pub of resume.publications; track pub.title) {
             <div class="timeline-item">
@@ -99,7 +99,7 @@
 
 
       @if (resume.recognitions && resume.recognitions.length) {
-        <h2 class="block-title">Recognitions</h2>
+        <h2 class="block-title panel panel-heading">Recognitions</h2>
         <div class="timeline">
           @for (rec of resume.recognitions; track rec.title) {
             <div class="timeline-item">
@@ -123,7 +123,7 @@
 
 
       @if (resume.education && resume.education.length) {
-        <h2 class="block-title">Education</h2>
+        <h2 class="block-title panel panel-heading">Education</h2>
         <div class="timeline">
           @for (edu of resume.education; track edu.degree) {
             <div class="timeline-item">
@@ -150,7 +150,7 @@
     </div>
 
     <aside class="resume-sidebar">
-      <h2 class="block-title">Skills</h2>
+      <h2 class="block-title panel panel-heading">Skills</h2>
       @for (group of resume.skills; track group.category) {
         <div class="skill-group card">
           <h3>{{ group.category }}</h3>

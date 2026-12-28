@@ -8,6 +8,8 @@
   --bg-2: #14211d;
   --bg-3: #1b2b25;
   --bg-elevated: #182420;
+  /* Behind text that sits on the animated background */
+  --bg-panel: rgba(10, 18, 16, 0.8);
 
   /* Borders / dividers */
   --border-subtle: rgba(148, 199, 176, 0.12);
@@ -82,10 +84,7 @@ body {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: radial-gradient(circle at 15% -10%, rgba(46, 179, 122, 0.12), transparent 45%),
-    radial-gradient(circle at 85% 0%, rgba(99, 217, 201, 0.08), transparent 40%),
-    var(--bg-0);
-  background-repeat: no-repeat;
+  background: var(--bg-0);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   line-height: 1.6;
@@ -255,6 +254,34 @@ pre, code {
   /* Ensure cards don't overflow their container */
   max-width: 100%;
   overflow: hidden;
+}
+
+/* Translucent backing for text that isn't in a card, so it stays readable over the
+   animated background */
+.panel {
+  padding: 28px 32px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* Slimmer version for a heading on its own */
+.panel-heading {
+  padding: 12px 24px;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 20px 18px;
+  }
+
+  .panel-heading {
+    padding: 10px 18px;
+  }
 }
 
 .tag {

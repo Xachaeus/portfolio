@@ -1,13 +1,16 @@
+.intro-panel {
+  margin-bottom: 36px;
+}
+
 .page-intro {
   max-width: 620px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .filter-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 36px;
 }
 
 .filter-chip {

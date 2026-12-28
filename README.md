@@ -53,6 +53,13 @@ always fits on one page, shrinking slightly if the content gets too long.
   etc. to adjust the green palette, or `--bg-0` / `--bg-1` for the
   background darkness
 
+### Adjust the background
+
+The animated background is an Intel i386 chip seen through a drifting aurora
+(`src/app/components/backdrop`). Its look is set in `src/app/data/backdrop.data.ts`.
+The chip is an original drawing, with its layout measured from
+[Ken Shirriff's die photos](https://www.righto.com/2023/10/intel-386-die-versions.html).
+
 ## Development
 
 ```bash

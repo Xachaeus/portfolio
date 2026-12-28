@@ -9,8 +9,12 @@
   }
 }
 
+/* Fits 720px of text inside the panel's padding */
+.post {
+  max-width: 786px;
+}
+
 .post-header {
-  max-width: 720px;
   margin-bottom: 40px;
 }
 
@@ -39,8 +43,11 @@
 }
 
 .post-body {
-  max-width: 720px;
   font-size: 1.02rem;
+
+  ::ng-deep > :last-child {
+    margin-bottom: 0;
+  }
 
   :global(p),
   ::ng-deep p {

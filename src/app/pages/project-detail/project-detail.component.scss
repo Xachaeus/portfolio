@@ -9,6 +9,12 @@
   }
 }
 
+/* Fits 760px of text inside the panel's padding */
+.detail,
+.highlights {
+  max-width: 826px;
+}
+
 .detail-header {
   display: flex;
   justify-content: space-between;
@@ -38,7 +44,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .tech-pill {
@@ -51,14 +57,16 @@
   border: 1px solid var(--border-subtle);
 }
 
-.detail-body {
-  display: grid;
-  gap: 48px;
-  max-width: 760px;
-}
-
 .description p {
   font-size: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.highlights {
+  margin-top: 40px;
 }
 
 .highlights h2 {
